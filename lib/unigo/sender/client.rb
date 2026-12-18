@@ -18,11 +18,8 @@ module Unigo
       API_ENDPOINT =
         "https://%{hostname}/%{lang}/transactional/api/v1/"
 
-      # * *Args* :
-      #   - +host+          -> string, API hostname, for example 'go1.unisender.ru'
-      #   - +api_key_in_params+ -> boolean, pass API key in parameters, otherwise pass in headers (default)
       def initialize(params = {})
-        @hostname = params[:host] || Unigo::Sender.configuration.host
+        @configuration = Unigo::Sender.configuration.with_overrides(params)
       end
 
       def run
@@ -33,7 +30,7 @@ module Unigo
 
       def api_endpoint
         @api_endpoint ||=
-          format(API_ENDPOINT, hostname: @hostname, lang: Unigo::Sender.configuration.lang)
+          format(API_ENDPOINT, hostname: @configuration.host, lang: @configuration.lang)
       end
 
       def handle_time_param(param)

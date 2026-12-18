@@ -16,7 +16,17 @@ configuration example
     end
 
 ```
- 
+
+Clients take their defaults from the shared configuration. Pass any configuration
+setting to `Client.new` to override it for that client.
+
+```ruby
+client = Unigo::Sender::Client.new(lang: "en", connection_timeout: 5)
+```
+
+Each client captures its settings when created. Later changes to the shared
+configuration apply to new clients.
+
 usage
 ```ruby
  message = {}
