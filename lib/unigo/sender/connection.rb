@@ -35,22 +35,22 @@ module Unigo
           conn.response(:mashify, content_type: /\bjson$/)
           conn.response(:json, content_type: /\bjson$/)
           conn.response(:raise_error)
-          conn.adapter(Unigo::Sender.configuration.adapter)
-          conn.options.timeout = Unigo::Sender.configuration.connection_timeout
-          conn.options.open_timeout = Unigo::Sender.configuration.connection_open_timeout
+          conn.adapter(@configuration.adapter)
+          conn.options.timeout = @configuration.connection_timeout
+          conn.options.open_timeout = @configuration.connection_open_timeout
 
-          if Unigo::Sender.configuration.enable_logging
+          if @configuration.enable_logging
             conn.response(:logger, nil, { headers: true, bodies: true, errors: true })
           end
         end
       end
 
       def prepare_params!(params)
-        params.merge!({ api_key: Unigo::Sender.configuration.api_key }) if Unigo::Sender.configuration.api_key_in_params
+        params.merge!({ api_key: @configuration.api_key }) if @configuration.api_key_in_params
       end
 
       def prepare_headers!(headers)
-        headers.merge!("X-API-KEY" => Unigo::Sender.configuration.api_key) unless Unigo::Sender.configuration.api_key_in_params
+        headers.merge!("X-API-KEY" => @configuration.api_key) unless @configuration.api_key_in_params
       end
     end
   end
